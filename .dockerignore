@@ -1,0 +1,7 @@
+.git
+.env*
+*.db*
+*.zip
+*.dump
+__pycache__
+*.pem

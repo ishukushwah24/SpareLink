@@ -1,0 +1,1169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SpareLink • Local parts network</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="/maps/leaflet.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <strong
+          ><svg width="35" height="35" viewBox="0 0 36 36">
+            <rect width="36" height="36" rx="11" fill="#143b35" />
+            <path
+              d="M28 10H14L8 17H22L15 25H7M28 18L21 26"
+              fill="none"
+              stroke="#c3fa6b"
+              stroke-width="4"
+            /></svg
+          >SpareLink</strong
+        >
+        <div id="publicBar" class="row">
+          <button id="sign">Sign in</button
+          ><button id="register" class="solid">Create account</button>
+        </div>
+        <div id="badge"></div>
+        <button id="theme" aria-label="Toggle theme">
+          <i data-i="moon"></i>
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="rail">
+        <div id="nav9" hidden></div>
+        <button id="home">◈ &nbsp; Dashboard</button
+        ><button id="analytics">▥ &nbsp; Analytics</button
+        ><button id="req">▤ &nbsp; Requests</button
+        ><button id="inboxBtn">Inbox <span id="count8" hidden></span></button
+        ><button id="account" title="Company profile"></button
+        ><button id="upgrade10" hidden>Enable Factory</button
+        ><button id="leave">Sign out</button>
+      </div>
+      <div class="space">
+        <section id="review12" class="panel12" hidden><div><b id="reviewLabel12"></b><p id="reviewNote12"></p></div><button id="reviewBtn12" class="solid"></button></section>
+        <section id="factoryBar" hidden>
+          <div>
+            <small>FACTORY WORKSPACE</small>
+            <h2 id="factoryName"></h2>
+          </div>
+          <div class="switch10" role="group" aria-label="Factory mode">
+            <button id="buy10">Buy / Borrow</button
+            ><button id="sell10">Sell / Lend</button>
+          </div>
+          <p id="modeHint"></p>
+        </section>
+        <section id="admin9" hidden>
+          <div id="registrations12" class="panel12" hidden><div><b id="regCount12"></b><p id="regNote12"></p></div><button id="regOpen12">View accounts</button></div>
+          <div class="row head9">
+            <div>
+              <small>SPARELINK / ADMIN</small>
+              <h1 id="title9">Overview</h1>
+            </div>
+            <select id="network9" aria-label="Network">
+              <option value="">All networks</option>
+              <option value="0">Registered only</option>
+              <option value="1">Demo only</option>
+            </select>
+            <button id="csv9" class="solid">↓ Export CSV</button>
+          </div>
+          <p id="info9"></p>
+          <div id="cards9"></div>
+          <div class="graphs" id="graphs9">
+            <section class="panel">
+              <h2>Request status</h2>
+              <div id="orders9"></div>
+            </section>
+            <section class="panel">
+              <h2>Inventory by supplier</h2>
+              <p>Available units · top five active suppliers</p>
+              <div id="units9"></div>
+            </section>
+          </div>
+          <section class="panel">
+            <div class="row">
+              <h2 id="table9"></h2>
+              <input
+                type="search"
+                id="find9"
+                placeholder="Search records"
+                aria-label="Search records"
+              /><select id="filter9" aria-label="Filter records"></select>
+            </div>
+            <p id="rows9"></p>
+            <div id="records9"></div>
+          </section>
+        </section>
+        <section id="insights" hidden>
+          <div class="row introBar">
+            <div>
+              <small id="scope"></small>
+              <h1>Analytics</h1>
+            </div>
+            <select id="period" aria-label="Reporting period">
+              <option value="0">All time</option>
+              <option value="7">Last 7 days</option>
+              <option value="30">Last 30 days</option>
+              <option value="90">Last 90 days</option>
+            </select>
+            <button id="exportCsv" class="solid">↓ Export CSV</button>
+          </div>
+          <p id="basis"></p>
+          <div id="kpis"></div>
+          <div class="graphs">
+            <section class="panel">
+              <h2>Request volume</h2>
+              <p id="interval"></p>
+              <div id="bars"></div>
+            </section>
+            <section class="panel">
+              <h2>Most requested parts</h2>
+              <p>Units requested, including cancelled requests</p>
+              <div id="popular"></div>
+            </section>
+          </div>
+          <section class="panel" id="savings">
+            <div class="row">
+              <h2>Downtime savings calculator</h2>
+              <button id="tryNumbers">Try example</button
+              ><button id="clearNumbers">Clear</button>
+            </div>
+            <p>
+              Compare two ways to source the same part. Enter the hours until
+              production restarts in each scenario.
+            </p>
+            <div class="calcLayout">
+              <div>
+                <select aria-label="Calculator source" id="fromOrder">
+                  <option value="">Manual scenario</option>
+                </select>
+                <div id="fields">
+                  <label
+                    >Usual downtime (hours)<input
+                      id="usual"
+                      type="number"
+                      min="0"
+                      max="8760"
+                      step="any"
+                      placeholder="24"
+                  /></label>
+                  <label
+                    >Local downtime (hours)<input
+                      id="localHours"
+                      type="number"
+                      min="0"
+                      max="8760"
+                      step="any"
+                      placeholder="2"
+                  /></label>
+                  <label
+                    >Loss per hour (₹)<input
+                      id="loss"
+                      type="number"
+                      min="0"
+                      max="100000000"
+                      step="any"
+                      placeholder="5000"
+                  /></label>
+                  <label
+                    >Extra local cost (₹)<input
+                      id="extra"
+                      type="number"
+                      min="-100000000"
+                      max="100000000"
+                      step="any"
+                      value="0"
+                  /></label>
+                </div>
+                <p>
+                  Extra cost = local purchase and transport cost minus usual
+                  cost. Use a negative amount if local sourcing is cheaper.
+                </p>
+              </div>
+              <div id="estimate" aria-live="polite"></div>
+            </div>
+            <p id="calcNote"></p>
+          </section>
+          <div class="graphs">
+            <section class="panel">
+              <h2 id="partnerTitle"></h2>
+              <p id="partnerCaption"></p>
+              <div id="partners"></div>
+            </section>
+            <section class="panel">
+              <h2>Request status</h2>
+              <p>Current status for the selected period</p>
+              <div id="statusRows"></div>
+            </section>
+          </div>
+          <section class="panel" id="reorder">
+            <h2>Low stock</h2>
+            <p>Current inventory · fewer than three available units</p>
+            <div id="stockRows"></div>
+          </section>
+        </section>
+        <section id="hero">
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 430 300" width="100%" height="100%">
+              <defs>
+                <linearGradient id="metal" x2="1" y2="0.6">
+                  <stop offset="0.0" stop-color="#537973" />
+                  <stop offset="0.16666666666666666" stop-color="#eaffff" />
+                  <stop offset="0.3333333333333333" stop-color="#86a9a7" />
+                  <stop offset="0.5" stop-color="#305353" />
+                  <stop offset="0.6666666666666666" stop-color="#b8d6d0" />
+                  <stop offset="0.8333333333333334" stop-color="#ffffff" />
+                  <stop offset="1.0" stop-color="#789995" />
+                </linearGradient>
+                <radialGradient id="ball" cx=".33" cy=".24" r=".75">
+                  <stop stop-color="white" />
+                  <stop offset=".35" stop-color="#acccc3" />
+                  <stop offset=".74" stop-color="#365857" />
+                  <stop offset="1" stop-color="#112b2c" />
+                </radialGradient>
+              </defs>
+              <g transform="translate(208 150) rotate(30) scale(1 .72)">
+                <g fill="none" stroke="#bffb7c" stroke-width="1" opacity=".65">
+                  <circle r="170" stroke-dasharray="4 6" />
+                  <path d="M-255 0H255M0 -210V210" />
+                  <circle r="153" />
+                </g>
+                <circle
+                  cy="38"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="38"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="37"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="37"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="36"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="36"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="35"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="35"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="34"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="34"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="33"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="33"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="32"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="32"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="31"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="31"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="30"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="30"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="29"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="29"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="28"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="28"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="27"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="27"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="26"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="26"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="25"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="25"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="24"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="24"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="23"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="23"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="22"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="22"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="21"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="21"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="20"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="20"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="19"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="19"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="18"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="18"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="17"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="17"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="16"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="16"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="15"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="15"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="14"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="14"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="13"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="13"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="12"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="12"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="11"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="11"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="10"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="10"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="9"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="9"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="8"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="8"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="7"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="7"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="6"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="6"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="5"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="5"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="4"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="4"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="3"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="3"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="2"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="2"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="1"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="1"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="20"
+                  fill="none"
+                />
+                <circle
+                  cy="0"
+                  r="91"
+                  stroke="#173735"
+                  stroke-width="39"
+                  fill="none"
+                />
+                <circle cx="91.0" cy="0.0" r="19.6" fill="url(#ball)" />
+                <circle
+                  cx="81.98816697912014"
+                  cy="39.48342025969779"
+                  r="19.6"
+                  fill="url(#ball)"
+                />
+                <circle
+                  cx="56.73757196914476"
+                  cy="71.14666490459071"
+                  r="19.6"
+                  fill="url(#ball)"
+                />
+                <circle
+                  cx="20.249404990024615"
+                  cy="88.71844000854595"
+                  r="19.6"
+                  fill="url(#ball)"
+                />
+                <circle
+                  cx="-20.249404990024605"
+                  cy="88.71844000854595"
+                  r="19.6"
+                  fill="url(#ball)"
+                />
+                <circle
+                  cx="-56.737571969144746"
+                  cy="71.14666490459072"
+                  r="19.6"
+                  fill="url(#ball)"
+                />
+                <circle
+                  cx="-81.98816697912014"
+                  cy="39.4834202596978"
+                  r="19.6"
+                  fill="url(#ball)"
+                />
+                <circle
+                  cx="-91.0"
+                  cy="1.1144285872240914e-14"
+                  r="19.6"
+                  fill="url(#ball)"
+                />
+                <circle
+                  cx="-81.98816697912014"
+                  cy="-39.48342025969778"
+                  r="19.6"
+                  fill="url(#ball)"
+                />
+                <circle
+                  cx="-56.73757196914477"
+                  cy="-71.14666490459071"
+                  r="19.6"
+                  fill="url(#ball)"
+                />
+                <circle
+                  cx="-20.249404990024626"
+                  cy="-88.71844000854595"
+                  r="19.6"
+                  fill="url(#ball)"
+                />
+                <circle
+                  cx="20.249404990024512"
+                  cy="-88.71844000854597"
+                  r="19.6"
+                  fill="url(#ball)"
+                />
+                <circle
+                  cx="56.73757196914474"
+                  cy="-71.14666490459072"
+                  r="19.6"
+                  fill="url(#ball)"
+                />
+                <circle
+                  cx="81.98816697912017"
+                  cy="-39.48342025969773"
+                  r="19.6"
+                  fill="url(#ball)"
+                />
+                <circle
+                  cy="0"
+                  r="120"
+                  stroke="url(#metal)"
+                  stroke-width="21"
+                  fill="none"
+                />
+                <circle
+                  cy="0"
+                  r="130"
+                  stroke="white"
+                  stroke-width="0.95"
+                  fill="none"
+                />
+                <circle
+                  cy="0"
+                  r="110"
+                  stroke="#daeae3"
+                  stroke-width="1"
+                  fill="none"
+                />
+                <circle
+                  cy="0"
+                  r="126"
+                  stroke="#496468"
+                  stroke-width="0.8"
+                  fill="none"
+                />
+                <circle
+                  cy="0"
+                  r="62"
+                  stroke="url(#metal)"
+                  stroke-width="21"
+                  fill="none"
+                />
+                <circle
+                  cy="0"
+                  r="72"
+                  stroke="white"
+                  stroke-width="0.95"
+                  fill="none"
+                />
+                <circle
+                  cy="0"
+                  r="52"
+                  stroke="#daeae3"
+                  stroke-width="1"
+                  fill="none"
+                />
+                <circle
+                  cy="0"
+                  r="68"
+                  stroke="#496468"
+                  stroke-width="0.8"
+                  fill="none"
+                />
+              </g>
+              <path
+                d="M289 97L333 53H410M125 216L78 257H20"
+                stroke="#c6ff78"
+                fill="none"
+              />
+              <g fill="#c6ff78">
+                <circle cx="289" cy="97" r="4" />
+                <circle cx="125" cy="216" r="4" />
+                <text x="335" y="45" font-family="monospace" font-size="12">
+                  6205-2RS
+                </text>
+              </g>
+            </svg>
+          </div>
+          <div id="intro">
+            <label
+              ><span class="dot"></span> NAGPUR &nbsp; / &nbsp; INDUSTRIAL
+              NETWORK</label
+            >
+            <h1>Find the part.<br /><em>Restart the line.</em></h1>
+            <p>
+              Search local stock, request a spare and get confirmation directly
+              from the supplier.
+            </p>
+            <div class="row">
+              <button class="lime" id="start">Get started &nbsp; →</button
+              ><button id="demo">Explore demo</button>
+            </div>
+          </div>
+          <label><span class="dot"></span> INDUSTRIAL PARTS NETWORK</label>
+          <h1 id="headline">Find parts nearby</h1>
+          <div class="row" id="tools">
+            <div class="search">
+              <i data-i="search"></i
+              ><input
+                type="search"
+                id="q"
+                placeholder="Try “bearing under ₹500”"
+                aria-label="Search parts"
+              /><span>Qty</span
+              ><input
+                aria-label="Quantity"
+                id="qty"
+                type="number"
+                value="1"
+                min="1"
+                max="100000"
+              />
+            </div>
+            <button class="lime" id="sos">
+              <i data-i="radio-tower"></i>Broadcast SOS
+            </button>
+          </div>
+          <div class="row" id="management">
+            <button class="lime" id="add">+ Add part</button
+            ><button id="upload"><i data-i="upload"></i>Import CSV</button
+            ><button id="registerScan">Scan register</button>
+          </div>
+          <div id="scanTools" class="row" hidden>
+            <button id="visual">▧ &nbsp; Search by photo</button
+            ><button id="scanner">▥ &nbsp; Scan label</button>
+          </div>
+          <div class="row" id="quick"></div>
+        </section>
+        <div id="steps">
+          <article>
+            <small>01 &nbsp; / &nbsp; DISCOVER</small><b>Search by part code</b>
+            <p>Compare stock and unit prices across local suppliers.</p>
+          </article>
+          <article>
+            <small>02 &nbsp; / &nbsp; REQUEST</small
+            ><b>Reach the right supplier</b>
+            <p>Request directly or send an SOS to the network.</p>
+          </article>
+          <article>
+            <small>03 &nbsp; / &nbsp; COLLECT</small><b>Confirm pickup</b>
+            <p>Track reservations and record collected parts.</p>
+          </article>
+        </div>
+        <button id="jump">View requests</button>
+        <div class="columns">
+          <section>
+            <div class="row">
+              <h2 id="heading"></h2>
+              <select id="sort" aria-label="Sort results">
+                <option value="km">Nearest first</option>
+                <option value="price">Lowest price</option>
+                <option value="stock">Most in stock</option>
+              </select>
+            </div>
+            <div id="catalog11" class="row">
+              <button id="wish11">Saved</button
+              ><button id="compare11">Compare</button
+              ><button id="options11" aria-expanded="false">Filters</button
+              ><button id="reset11">Clear filters</button>
+            </div>
+            <div id="refine11" hidden>
+              <select id="brand11" aria-label="Brand"></select
+              ><select id="condition11" aria-label="Condition">
+                <option value="">Any condition</option>
+                <option>New</option>
+                <option>Used</option>
+                <option>Refurbished</option>
+                <option>Unspecified</option></select
+              ><input
+                type="number"
+                id="min11"
+                placeholder="Min ₹"
+                min="0"
+                aria-label="Minimum price"
+              /><input
+                type="number"
+                id="max11"
+                placeholder="Max ₹"
+                min="0"
+                aria-label="Maximum price"
+              />
+            </div>
+            <div id="filters"></div>
+            <section id="geo" class="panel" hidden>
+              <div class="row">
+                <b>Supplier map</b
+                ><button id="toggleMap" aria-expanded="false">Show map</button>
+                <select id="radius" aria-label="Search radius">
+                  <option value="0">All distances</option>
+                  <option value="5">5 km</option>
+                  <option value="10">10 km</option>
+                  <option value="25">25 km</option>
+                  <option value="50">50 km</option>
+                </select>
+              </div>
+              <div class="row origins">
+                <button id="locate">◎ Use my location</button
+                ><button id="setPin">Set pin</button
+                ><button id="resetPin">Reset</button>
+              </div>
+              <p id="originText"></p>
+              <p id="locInfo" role="status"></p>
+              <div id="mapPane" hidden>
+                <div id="mapCanvas"></div>
+                <div class="row legend">
+                  <span>● Origin</span><span>● Available</span
+                  ><span>● Insufficient stock</span
+                  ><button id="fit">Fit pins</button>
+                </div>
+                <div class="row">
+                  <button id="roads">Load streets</button>
+                  <p id="tileMsg">
+                    Optional OpenStreetMap tiles share the viewed area with the
+                    map service.
+                  </p>
+                </div>
+                <p id="coverage"></p>
+              </div>
+            </section>
+            <div id="list"></div>
+          </section>
+          <aside>
+            <div class="row">
+              <h2>Requests</h2>
+              <span id="live"></span>
+            </div>
+            <div class="panel">
+              <div class="row" id="tabs">
+                <button id="active">Active</button
+                ><button id="historyTab">History</button>
+              </div>
+              <div id="orders"></div>
+            </div>
+            <div id="metrics" class="panel"></div>
+          </aside>
+        </div>
+        <footer id="foot">
+          Local demo · Sample suppliers, prices and distances · Check the exact
+          specification before ordering.
+        </footer>
+      </div>
+    </main>
+    <dialog id="details11">
+      <div class="row">
+        <h2 id="title11"></h2>
+        <button aria-label="Close details" id="exit11">×</button>
+      </div>
+      <div id="content11"></div>
+    </dialog>
+    <dialog id="exit12" aria-labelledby="exitTitle12">
+      <small>SPARELINK</small>
+      <h2 id="exitTitle12">Sign out of SpareLink?</h2>
+      <p id="exitName12"></p><p>Your saved data will stay in your account.</p>
+      <div id="exitError12" role="alert"></div>
+      <div class="row"><button id="stay12" autofocus>Cancel</button><button class="solid" id="confirm12">Sign out</button></div>
+    </dialog>
+    <dialog id="modal">
+      <button id="closeModal" aria-label="Close">×</button>
+      <form id="form"></form>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <dialog id="scanBox">
+      <button id="exitScan" aria-label="Close scanner">×</button>
+      <h2 id="scanHeading"></h2>
+      <p id="scanHint"></p>
+      <div class="row" id="photoTools">
+        <button class="solid" id="pick">Choose photo</button
+        ><button id="snap">Camera</button
+        ><button id="example">Try example</button>
+      </div>
+      <input
+        hidden
+        type="file"
+        id="gallery"
+        accept="image/png,image/jpeg,image/webp"
+      /><input
+        hidden
+        type="file"
+        id="camera"
+        accept="image/*"
+        capture="environment"
+      />
+      <video id="liveCamera" playsinline muted autoplay hidden></video
+      ><button id="capture" class="solid" hidden>Capture photo</button
+      ><canvas id="preview" hidden></canvas>
+      <p id="progress" role="status"></p>
+      <div id="output"></div>
+    </dialog>
+    <dialog id="inbox8" aria-label="Request conversations">
+      <div class="row top8">
+        <button id="back8" hidden>← Inbox</button>
+        <h2 id="title8">Inbox</h2>
+        <button id="dismiss8" aria-label="Close inbox">×</button>
+      </div>
+      <div id="overview8">
+        <div class="row opts8">
+          <button id="all8">All activity</button
+          ><button id="unread8">Unread</button
+          ><button id="mark8">Mark all read</button>
+        </div>
+        <div id="feed8"></div>
+      </div>
+      <div id="thread8" hidden>
+        <p id="subtitle8"></p>
+        <div id="msgs8" role="log"></div>
+        <form id="compose8">
+          <textarea
+            id="text8"
+            required
+            maxlength="800"
+            rows="2"
+            placeholder="Ask about stock or pickup…"
+            aria-label="Message"
+          ></textarea
+          ><button class="solid">Send</button>
+        </form>
+        <p id="hint8"></p>
+        <p id="error8" role="alert"></p>
+      </div>
+    </dialog>
+    <script src="/maps/leaflet.js"></script>
+    <script src="/maps/geo.js"></script>
+    <script src="/ai/search.js"></script>
+    <script src="ui.js"></script>
+  </body>
+</html>
