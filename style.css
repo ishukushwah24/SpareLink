@@ -1730,3 +1730,48 @@ form select {
 #google13{display:flex;justify-content:center;min-width:0;text-align:center;font-size:13px;line-height:1.5}
 #google13.off13{opacity:.76}
 #form p{overflow-wrap:anywhere}
+
+/* Keep the active role distinct from the supplier verification badge. */
+#badge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+#badge[data-role="Buyer"] { --role-bg: #dceeff; --role-ink: #124d91; }
+#badge[data-role="Supplier"] { --role-bg: #ffead1; --role-ink: #8c3a05; }
+#badge[data-role="Admin"] { --role-bg: #eee4ff; --role-ink: #6223a1; }
+.dark #badge[data-role="Buyer"] { --role-bg: #143455; --role-ink: #94ccff; }
+.dark #badge[data-role="Supplier"] { --role-bg: #492a12; --role-ink: #ffc17a; }
+.dark #badge[data-role="Admin"] { --role-bg: #392453; --role-ink: #d8b5ff; }
+.roleLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--role-bg);
+  color: var(--role-ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+.roleLabel::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+@media (max-width: 740px) {
+  #badge {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    margin: 0;
+    font-size: 12px;
+  }
+  .roleLabel { font-size: 13px; padding: 7px 11px; }
+  .signed #theme { margin-left: auto; }
+}

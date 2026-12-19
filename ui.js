@@ -702,6 +702,19 @@ function auth(reg,email="") {
     renderGoogle13();
   }
 }
+function renderRoleBadge() {
+  const badge = $("badge");
+  const label = document.createElement("span");
+  label.className = "roleLabel";
+  label.textContent = me.role + " Dashboard";
+  const details = document.createElement("span");
+  details.textContent = me.role === "Admin"
+    ? "#" + me.id
+    : [me.factory && "Factory", me.area, me.demo && "Demo"].filter(Boolean).join(" · ");
+  badge.dataset.role = me.role;
+  badge.replaceChildren(label, details);
+}
+
 function renderAccount() {
   document.body.classList.toggle("signed", !!me);
   if (!me) return;
@@ -724,8 +737,7 @@ function renderAccount() {
     }
   }
   $("account").textContent = me.company;
-  $("badge").textContent =
-    me.role + " · " + me.area + (me.demo ? " · Demo" : "");
+  renderRoleBadge();
   $("sort").options[0].textContent = "Nearest first";
   $("foot").textContent = me.demo
     ? "Local demo · Illustrative AI images and sample pickup pins. Verify specifications before ordering."
@@ -1428,7 +1440,6 @@ function adminRender(reset = false) {
     window.lastRegistration12=latest.id;
     $("regOpen12").onclick=()=>{view9="users";$("network9").value="0";adminRender(true);};
   }
-  $("badge").textContent = "Administrator · #" + me.id;
   $("nav9").innerHTML = Object.entries(sections9)
     .map(
       ([key, name]) =>
